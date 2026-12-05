@@ -5,6 +5,7 @@ import {
 import { CarShowcase } from './CarShowcase';
 import { Insta } from './Insta';
 import { Usta } from './Usta';
+import { ServiceBackdrop } from './ServiceBackdrops';
 import { Garage } from './Garage';
 import { Glyph } from './Icons';
 import { CARD_STARTS, COLORS, cardLen, INFO, SERVICES, S_FPS, S_H, S_W, T } from './timeline';
@@ -349,6 +350,7 @@ export const TermezServis: React.FC<{ withAudio?: boolean }> = ({ withAudio = tr
       <Garage lights={frame < T.logo.from - 2 ? 0.06 : lights} dim={garageDim} />
       {inRange(T.hook) ? <Hook /> : null}
       {inRange(T.logo, 2) ? <LogoScene /> : null}
+      {inRange(T.services, 6) ? <ServiceBackdrop /> : null}
       {inRange(T.services) || inRange(T.cars) ? (
         <Header opacity={interpolate(frame, [T.services.from, T.services.from + 12, T.cars.to - 8, T.cars.to], [0, 1, 1, 0], clamp)} />
       ) : null}
