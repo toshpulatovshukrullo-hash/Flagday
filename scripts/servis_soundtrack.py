@@ -1,4 +1,4 @@
-"""Synthesize the 29 s royalty-free soundtrack for the TermezServis reel (120 BPM, A minor).
+"""Synthesize the 32 s royalty-free soundtrack for the TermezServis reel (120 BPM, A minor).
 Every hit is placed on the same frame grid as the animation (30 fps, 1 beat = 15 frames).
 Usage: python3 scripts/servis_soundtrack.py public/servis/soundtrack.wav
 """
@@ -8,9 +8,11 @@ import wave
 import numpy as np
 
 SR = 44100
-DUR = 29.0
+DUR = 32.0
 # scene starts (frames) — keep in sync with src/servis/timeline.ts
-USTA, SERV, CARS, INSTA, CTA = 120, 210, 435, 585, 705
+LOGO, USTA, SERV, CARS, INSTA, CTA = 99, 146, 222, 445, 605, 772
+CARD_STARTS = [0, 39, 69, 101, 129]
+CAR_STEP = 21
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
 t_all = np.arange(N) / SR
@@ -116,9 +118,9 @@ def both(sig, at, g=1.0, pan=0.0):
 
 
 # ── 0–2 s: hook ────────────────────────────────────────────────
-drone_n = int(SR * 2.1)
+drone_n = int(SR * (fr(LOGO) + 0.1))
 td = np.arange(drone_n) / SR
-drone = (np.sin(2 * np.pi * 55 * td) + 0.5 * np.sin(2 * np.pi * 82.4 * td)) * np.minimum(1, td / 0.3) * np.exp(-np.maximum(0, td - 1.9) / 0.05)
+drone = (np.sin(2 * np.pi * 55 * td) + 0.5 * np.sin(2 * np.pi * 82.4 * td)) * np.minimum(1, td / 0.3) * np.exp(-np.maximum(0, td - fr(LOGO) + 0.1) / 0.05)
 both(drone, 0, 0.25)
 for k in range(4):
     both(beep(), fr(8 + 15 * k), 0.35)
@@ -126,16 +128,16 @@ for k in range(4):
 rn = int(SR * 1.0)
 tr = np.linspace(0, 1, rn)
 riser = (lp(rng.standard_normal(rn), 300 * 30 ** tr) * tr ** 2) * 1.6 + 0.25 * np.sin(2 * np.pi * np.cumsum(200 * 10 ** tr) / SR) * tr ** 2
-both(riser, 1.0, 0.6)
-both(impact(), 2.0, 0.9)
+both(riser, fr(LOGO) - 1.0, 0.6)
+both(impact(), fr(LOGO), 0.9)
 
 # ── groove 2 s → 19.5 s ────────────────────────────────────────
 beat = 0.5
 chords = [(220.0, [220.0, 261.63, 329.63]), (174.61, [174.61, 220.0, 261.63]),
           (130.81, [261.63, 329.63, 392.0]), (196.0, [196.0, 246.94, 293.66])]
-bar_t = 2.0
+bar_t = G0 = fr(LOGO)
 while bar_t < DUR - 0.5 - 1e-6:
-    ci = int((bar_t - 2.0) / 2.0) % 4
+    ci = int(round((bar_t - G0) / 2.0)) % 4
     root, triad = chords[ci]
     for b in range(4):
         tb = bar_t + b * beat
@@ -167,11 +169,11 @@ for k in range(3):
     both(beep() * 0.5, fr(USTA + 22 + 6 * k), 0.25)
 both(whoosh(0.6, 200, 4000), fr(SERV) - 0.35, 0.45)
 for k in range(1, 5):                                        # service card changes
-    both(whoosh(0.45), fr(SERV + 45 * k) - 0.3, 0.5, pan=0.4 if k % 2 else -0.4)
+    both(whoosh(0.45), fr(SERV + CARD_STARTS[k]) - 0.3, 0.5, pan=0.4 if k % 2 else -0.4)
 both(whoosh(0.6, 200, 5000), fr(CARS) - 0.35, 0.5)
 for k in range(7):                                           # each car drives onto the turntable
-    both(whoosh(0.3, 400, 7000), fr(CARS + 10 + 20 * k) - 0.22, 0.32, pan=-0.3)
-    both(click(), fr(CARS + 10 + 20 * k), 0.35, pan=0.2)
+    both(whoosh(0.3, 400, 7000), fr(CARS + 10 + CAR_STEP * k) - 0.22, 0.32, pan=-0.3)
+    both(click(), fr(CARS + 10 + CAR_STEP * k), 0.35, pan=0.2)
 both(whoosh(0.6, 200, 5000), fr(INSTA) - 0.3, 0.5)           # phone slides up
 both(click() * 1.5, fr(INSTA + 66), 0.6)                    # Follow tap
 both(beep(), fr(INSTA + 68), 0.4)

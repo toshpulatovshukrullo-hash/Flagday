@@ -1,22 +1,25 @@
-// Termez Diagnostika reels — 29 s @ 30 fps, 1080×1920.
-// Timing is locked to a 120 BPM grid (1 beat = 15 frames) so the synthesized soundtrack hits every cut.
+// Termez Diagnostika reels — 32 s @ 30 fps, 1080×1920.
+// Every scene cut is placed on the voiceover (natural speed): a scene starts ~0.1 s before its sentence.
 export const S_FPS = 30;
 export const S_W = 1080;
 export const S_H = 1920;
-export const S_DURATION = 870;
+export const S_DURATION = 960;
 export const BEAT = 15;
 
 export const T = {
-  hook: { from: 0, to: 60 },          // 0–2 s     check-engine hook
-  logo: { from: 60, to: 120 },        // 2–4 s     lights on + logo
-  usta: { from: 120, to: 210 },       // 4–7 s     the mechanic
-  services: { from: 210, to: 435 },   // 7–14.5 s  5 cards × 45 frames
-  cars: { from: 435, to: 585 },       // 14.5–19.5 s car showcase, 7 models × 20 frames + intro
-  insta: { from: 585, to: 705 },      // 19.5–23.5 s Instagram profile
-  cta: { from: 705, to: 870 },        // 23.5–29 s  call to action
+  hook: { from: 0, to: 99 },          // 0–3.3 s    «chek» yondimi? Xavotir olmang!
+  logo: { from: 99, to: 146 },        // 3.3–4.9 s  Termez Diagnostika —
+  usta: { from: 146, to: 222 },       // 4.9–7.4 s  mashinangiz ishonchli qo‘llarda.
+  services: { from: 222, to: 445 },   // 7.4–14.8 s each card on its own word
+  cars: { from: 445, to: 605 },       // 14.8–20.2 s Matizdan Captivagacha …
+  insta: { from: 605, to: 772 },      // 20.2–25.7 s Instagram sahifamizga obuna bo‘ling …
+  cta: { from: 772, to: 960 },        // 25.7–32 s  Qo‘ng‘iroq qiling …
 };
-export const CARD_LEN = 45;
-export const CAR_STEP = 20;
+// service card start frames (relative to T.services.from), on the spoken words:
+// diagnostika, avto elektrik, programma, konditsioner, benzin nasos (+ "hammasi bir joyda")
+export const CARD_STARTS = [0, 39, 69, 101, 129];
+export const cardLen = (i: number) => (CARD_STARTS[i + 1] ?? T.services.to - T.services.from) - CARD_STARTS[i];
+export const CAR_STEP = 21;
 export const CAR_INTRO = 10;
 
 export const COLORS = {

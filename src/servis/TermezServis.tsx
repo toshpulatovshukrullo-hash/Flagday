@@ -7,7 +7,7 @@ import { Insta } from './Insta';
 import { Usta } from './Usta';
 import { Garage } from './Garage';
 import { Glyph } from './Icons';
-import { CARD_LEN, COLORS, INFO, SERVICES, S_FPS, S_H, S_W, T } from './timeline';
+import { CARD_STARTS, COLORS, cardLen, INFO, SERVICES, S_FPS, S_H, S_W, T } from './timeline';
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
@@ -75,7 +75,7 @@ const Hook: React.FC = () => {
   const t1 = interpolate(f, [12, 24], [0, 1], { ...clamp, easing: ease });
   const t2 = interpolate(f, [20, 32], [0, 1], { ...clamp, easing: ease });
   const shake = f > 24 && f < 56 ? Math.sin(f * 3.1) * 3 : 0;
-  const out = interpolate(f, [54, 60], [1, 0], clamp);
+  const out = interpolate(f, [T.hook.to - 6, T.hook.to], [1, 0], clamp);
 
   const ticks = Array.from({ length: 31 }, (_, i) => {
     const a = ((-120 + i * 8) * Math.PI) / 180;
@@ -134,7 +134,7 @@ const LogoScene: React.FC = () => {
   const reveal = interpolate(f, [4, 22], [0, 1], { ...clamp, easing: ease });
   const s = spring({ frame: f - 2, fps: S_FPS, config: { damping: 12, mass: 0.8 } });
   const tag = interpolate(f, [22, 36], [0, 1], { ...clamp, easing: ease });
-  const out = interpolate(f, [52, 62], [1, 0], clamp);
+  const out = interpolate(f, [T.logo.to - T.logo.from - 8, T.logo.to - T.logo.from + 2], [1, 0], clamp);
   const lineW = interpolate(f, [18, 40], [0, 760], { ...clamp, easing: ease });
   return (
     <AbsoluteFill>
@@ -161,8 +161,8 @@ const ServiceCard: React.FC<{ i: number; local: number }> = ({ i, local }) => {
   const s = SERVICES[i];
   const inP = interpolate(local, [0, 12], [0, 1], { ...clamp, easing: ease });
   const outP = i === SERVICES.length - 1
-    ? interpolate(local, [CARD_LEN - 8, CARD_LEN], [0, 1], clamp)
-    : interpolate(local, [CARD_LEN - 9, CARD_LEN], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
+    ? interpolate(local, [cardLen(i) - 8, cardLen(i)], [0, 1], clamp)
+    : interpolate(local, [cardLen(i) - 9, cardLen(i)], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
   const x = (1 - inP) * 900 - outP * 900;
   const ringRot = local * 2.2;
   const iconPop = spring({ frame: local - 4, fps: S_FPS, config: { damping: 9, mass: 0.6 } });
@@ -241,10 +241,11 @@ const Streaks: React.FC<{ p: number }> = ({ p }) => {
 
 const Services: React.FC = () => {
   const f = useCurrentFrame() - T.services.from;
-  const i = Math.min(SERVICES.length - 1, Math.floor(f / CARD_LEN));
-  const local = f - i * CARD_LEN;
+  const i = Math.max(0, CARD_STARTS.filter((c) => f >= c).length - 1);
+  const local = f - CARD_STARTS[i];
   // whoosh streaks around each cut
-  const cutLocal = ((f + 8) % CARD_LEN) / 16;
+  const cut = CARD_STARTS.slice(1).find((c) => f < c + 8);
+  const cutLocal = cut !== undefined && f >= cut - 8 ? (f - cut + 8) / 16 : 2;
   return (
     <AbsoluteFill>
       <ServiceCard i={i} local={local} />
@@ -337,7 +338,7 @@ const Cta: React.FC = () => {
 export const TermezServis: React.FC<{ withAudio?: boolean }> = ({ withAudio = true }) => {
   const ready = useFonts();
   const frame = useCurrentFrame();
-  const lights = interpolate(frame, [58, 84], [0, 1], clamp);
+  const lights = interpolate(frame, [T.logo.from - 2, T.logo.from + 24], [0, 1], clamp);
   const dimFor = (r: { from: number; to: number }) => interpolate(frame, [r.from, r.from + 10, r.to - 10, r.to], [1, 0.55, 0.55, 1], clamp);
   const garageDim = frame >= T.cars.from && frame < T.cars.to ? dimFor(T.cars)
     : frame >= T.insta.from && frame < T.insta.to ? dimFor(T.insta) : 1;
@@ -345,7 +346,7 @@ export const TermezServis: React.FC<{ withAudio?: boolean }> = ({ withAudio = tr
   if (!ready) return <AbsoluteFill style={{ background: COLORS.bg }} />;
   return (
     <AbsoluteFill style={{ background: COLORS.bg }}>
-      <Garage lights={frame < 58 ? 0.06 : lights} dim={garageDim} />
+      <Garage lights={frame < T.logo.from - 2 ? 0.06 : lights} dim={garageDim} />
       {inRange(T.hook) ? <Hook /> : null}
       {inRange(T.logo, 2) ? <LogoScene /> : null}
       {inRange(T.services) || inRange(T.cars) ? (
