@@ -97,3 +97,24 @@ Both fonts are SIL OFL Google Fonts, bundled as static TTFs in `public/fonts/` (
   `flag_texture_check.png` is exact.
 * The specular sweep on the badge briefly brightens part of the flag (requested effect); the badge's soft glow may extend into the bottom 15 %.
 * The GIF loops the full piece; the cut from the final badge back to the dark opening is a hard loop point.
+
+---
+
+## Termez Diagnostika — advertising reel (`TermezServis`)
+
+20-second 9:16 (1080×1920) Instagram Reels ad for the *Termez Diagnostika* Chevrolet service shop.
+Everything is generated in code — no stock images or third-party models:
+
+| Time | Scene |
+|---|---|
+| 0–2 s | Hook: gauge, blinking check-engine lamp, "Mashinangizda «CHEK» yondimi?" |
+| 2–4 s | Garage lights switch on, logo + "Chevrolet avtomobillari uchun professional servis" |
+| 4–11.5 s | 5 service cards with neon icons (diagnostika, avto elektrik, programma, konditsioner, benzin nasos) |
+| 11.5–16.5 s | 3D turntable carousel of 9 procedural Chevrolet-proportioned cars (Matiz … Damas) |
+| 16.5–20 s | Call to action: phone, city, Instagram, Telegram |
+
+* Source: `src/servis/` (timeline & texts in `timeline.ts`, cars in `Cars3D.tsx`, garage in `Garage.tsx`).
+* Soundtrack: `python3 scripts/servis_soundtrack.py public/servis/soundtrack.wav` (synthesized, royalty-free, 120 BPM on the frame grid).
+* Render: `npx remotion render src/index.ts TermezServis out/termez_diagnostika_reels_9x16.mp4 --crf=18`
+* Fonts: Montserrat (OFL) from `@fontsource/montserrat`, copied to `public/fonts/servis/`.
+* No official Chevrolet logo is used; the brand name appears only as text.
