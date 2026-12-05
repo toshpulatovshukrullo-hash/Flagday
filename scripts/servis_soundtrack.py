@@ -8,7 +8,7 @@ import wave
 import numpy as np
 
 SR = 44100
-DUR = 27.0
+DUR = 28.0
 # scene starts (frames) — keep in sync with src/servis/timeline.ts
 USTA, SERV, CARS, INSTA, CTA = 120, 210, 435, 585, 705
 N = int(SR * DUR)

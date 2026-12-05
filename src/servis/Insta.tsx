@@ -39,7 +39,6 @@ export const Insta: React.FC = () => {
     { icon: 'snow', t: 'Konditsioner Xizmati' },
     { icon: 'phone', t: INFO.phone },
   ];
-  const tiles = ['matiz', 'cobalt', 'tracker', 'gentra', 'spark', 'captiva'];
 
   return (
     <AbsoluteFill style={{ opacity: out }}>
@@ -117,15 +116,12 @@ export const Insta: React.FC = () => {
             Message
           </div>
         </div>
-        {/* reels grid */}
+        {/* reels grid: original covers from the profile */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 4, marginTop: 10 }}>
-          {tiles.map((t, i) => {
+          {[1, 2, 3, 4, 5, 6].map((k, i) => {
             const p = interpolate(f, [20 + i * 3, 30 + i * 3], [0, 1], clamp);
             return (
-              <div key={t} style={{ height: 300, background: 'radial-gradient(circle at 50% 60%, #1d3b78, #070c18)', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: p, position: 'relative' }}>
-                <Img src={staticFile(`servis/cars/${t}.png`)} style={{ width: '92%' }} />
-                <div style={{ position: 'absolute', left: 14, bottom: 10, fontSize: 24, fontWeight: 700 }}>▷ {fmt([2349, 2141, 1612, 1893, 1813, 1908][i])}</div>
-              </div>
+              <Img key={k} src={staticFile(`servis/ig/post${k}.jpg`)} style={{ width: '100%', aspectRatio: '304 / 541', objectFit: 'cover', display: 'block', opacity: p }} />
             );
           })}
         </div>

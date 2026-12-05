@@ -102,7 +102,7 @@ Both fonts are SIL OFL Google Fonts, bundled as static TTFs in `public/fonts/` (
 
 ## Termez Diagnostika — advertising reel (`TermezServis`)
 
-27-second 9:16 (1080×1920) Instagram Reels ad for the *Termez Diagnostika* Chevrolet service shop.
+28-second 9:16 (1080×1920) Instagram Reels ad with voiceover for the *Termez Diagnostika* Chevrolet service shop.
 Graphics are generated in code; the car photos are the client-supplied image, cut out to transparent PNGs (`public/servis/cars/`):
 
 | Time | Scene |
@@ -112,12 +112,14 @@ Graphics are generated in code; the car photos are the client-supplied image, cu
 | 4–7 s | The mechanic cut out to PNG (`public/servis/usta.png`) in front of a neon halo, name plate, 3 service badges |
 | 7–14.5 s | 5 service cards with neon icons (diagnostika, avto elektrik, programma, konditsioner, benzin nasos) |
 | 14.5–19.5 s | Car showcase on a white neon turntable: 7 client-supplied car photos cut out to PNG (Matiz … Captiva) |
-| 19.5–23.5 s | Instagram profile screen of @termez_avtodiyagnostika with an animated "Follow" tap |
-| 23.5–27 s | Call to action: phone, city, Instagram, Telegram |
+| 19.5–23.5 s | Instagram profile screen of @termez_avtodiyagnostika (original reel covers in `public/servis/ig/`) with an animated "Follow" tap |
+| 23.5–28 s | Call to action: phone, city, Instagram, Telegram |
 
 * Source: `src/servis/` (timeline & texts in `timeline.ts`, cars in `CarShowcase.tsx`, garage in `Garage.tsx`).
 * Car cut-outs: `python3 scripts/servis_cut_cars.py <cars-image> <out-dir>` (flood fill + watershed so overlapping cars keep their roofs).
 * Mechanic / new Cobalt cut-outs: ONNX segmentation (rembg models `isnet-general-use`, `u2net_human_seg`) via `scripts/servis_segment.py` → `scripts/servis_mask_to_png.py`.
+* Car assets: `python3 scripts/servis_car_assets.py <raw cut-outs> public/servis/cars` (upscale + per-car wheel-line contact shadows `*_shadow.png`).
+* Voiceover: `bash scripts/servis_voice_mix.sh` cuts `public/servis/voice_raw.mp3` into 6 sentences, speeds them up (1.2–1.3×), places each on its scene and ducks the music → `public/servis/soundtrack_mix.wav`.
 * Soundtrack: `python3 scripts/servis_soundtrack.py public/servis/soundtrack.wav` (synthesized, royalty-free, 120 BPM on the frame grid).
 * Render: `npx remotion render src/index.ts TermezServis out/termez_diagnostika_reels_9x16.mp4 --crf=18`
 * Fonts: Montserrat (OFL) from `@fontsource/montserrat`, copied to `public/fonts/servis/`.

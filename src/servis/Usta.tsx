@@ -64,7 +64,7 @@ export const Usta: React.FC = () => {
       <div style={{ position: 'absolute', top: 1310, width: '100%', textAlign: 'center', fontFamily: FONT, opacity: plate, transform: `translateY(${(1 - plate) * 30}px)` }}>
         <div style={{ fontWeight: 900, fontStyle: 'italic', fontSize: 80, color: '#fff', textShadow: `0 0 26px ${COLORS.blue}, 0 6px 0 #0b2a66` }}>{INFO.master}</div>
         <div style={{ display: 'inline-block', marginTop: 10, transform: 'skewX(-12deg)', background: COLORS.blue, padding: '8px 30px', boxShadow: `0 0 24px ${COLORS.blue}` }}>
-          <div style={{ transform: 'skewX(12deg)', fontWeight: 800, fontSize: 38, color: '#fff', letterSpacing: 3 }}>AVTO DIAGNOST USTA</div>
+          <div style={{ transform: 'skewX(12deg)', fontWeight: 800, fontSize: 38, color: '#fff', letterSpacing: 3 }}>PROFESSIONAL MUTAXASSIS</div>
         </div>
       </div>
 

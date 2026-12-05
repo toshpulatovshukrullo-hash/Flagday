@@ -356,7 +356,7 @@ export const TermezServis: React.FC<{ withAudio?: boolean }> = ({ withAudio = tr
       {inRange(T.cars) ? <Cars /> : null}
       {inRange(T.insta) ? <Insta /> : null}
       {inRange(T.cta) ? <Cta /> : null}
-      {withAudio ? <Audio src={staticFile('servis/soundtrack.wav')} /> : null}
+      {withAudio ? <Audio src={staticFile('servis/soundtrack_mix.wav')} /> : null}
     </AbsoluteFill>
   );
 };

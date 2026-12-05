@@ -100,20 +100,21 @@ export const CarShowcase: React.FC = () => {
         };
         return (
           <React.Fragment key={c.id}>
-            {/* contact shadow */}
+            {/* soft ambient shadow */}
             <div style={{
               position: 'absolute', left: S_W / 2 - c.w * 0.48 + m.x, top: FLOOR_Y - 30, width: c.w * 0.96, height: 64,
-              borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(10,16,28,0.8), rgba(10,16,28,0.35) 55%, rgba(10,16,28,0))',
+              borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(10,16,28,0.45), rgba(10,16,28,0))',
             }} />
             {/* reflection */}
             <Img src={staticFile(`servis/cars/${c.id}.png`)} style={{
               ...style, top: FLOOR_Y - 4, transform: `scale(${push}, ${-push})`, transformOrigin: '50% 0%', opacity: 0.1,
               WebkitMaskImage: 'linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,1) 100%)',
             }} />
-            {/* car, anchored by its bottom edge to the floor line */}
-            <Img src={staticFile(`servis/cars/${c.id}.png`)} style={{
-              ...style, bottom: 1920 - FLOOR_Y - 6, transform: `scale(${push})`, transformOrigin: '50% 100%',
-            }} />
+            {/* car + its own wheel-line contact shadow, anchored by the lowest tyre to the floor line */}
+            <div style={{ ...style, bottom: 1920 - FLOOR_Y - 6, transform: `scale(${push})`, transformOrigin: '50% 100%' }}>
+              <Img src={staticFile(`servis/cars/${c.id}_shadow.png`)} style={{ position: 'absolute', left: 0, top: 0, width: '100%' }} />
+              <Img src={staticFile(`servis/cars/${c.id}.png`)} style={{ position: 'relative', display: 'block', width: '100%' }} />
+            </div>
           </React.Fragment>
         );
       })}
