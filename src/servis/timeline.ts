@@ -1,17 +1,19 @@
-// Termez Diagnostika reels — 20 s @ 30 fps, 1080×1920.
+// Termez Diagnostika reels — 27 s @ 30 fps, 1080×1920.
 // Timing is locked to a 120 BPM grid (1 beat = 15 frames) so the synthesized soundtrack hits every cut.
 export const S_FPS = 30;
 export const S_W = 1080;
 export const S_H = 1920;
-export const S_DURATION = 600;
+export const S_DURATION = 810;
 export const BEAT = 15;
 
 export const T = {
-  hook: { from: 0, to: 60 },          // 0–2 s  check-engine hook
-  logo: { from: 60, to: 120 },        // 2–4 s  lights on + logo
-  services: { from: 120, to: 345 },   // 4–11.5 s  5 cards × 45 frames
-  cars: { from: 345, to: 495 },       // 11.5–16.5 s  car showcase, 7 models × 20 frames + intro
-  cta: { from: 495, to: 600 },        // 16.5–20 s  call to action
+  hook: { from: 0, to: 60 },          // 0–2 s     check-engine hook
+  logo: { from: 60, to: 120 },        // 2–4 s     lights on + logo
+  usta: { from: 120, to: 210 },       // 4–7 s     the mechanic
+  services: { from: 210, to: 435 },   // 7–14.5 s  5 cards × 45 frames
+  cars: { from: 435, to: 585 },       // 14.5–19.5 s car showcase, 7 models × 20 frames + intro
+  insta: { from: 585, to: 705 },      // 19.5–23.5 s Instagram profile
+  cta: { from: 705, to: 810 },        // 23.5–27 s  call to action
 };
 export const CARD_LEN = 45;
 export const CAR_STEP = 20;
@@ -36,6 +38,11 @@ export const INFO = {
   phoneFull: '+998 93 433 60 05',
   city: 'Termiz, Surxondaryo',
   instagram: '@termez_avtodiyagnostika',
+  igUser: 'termez_avtodiyagnostika',
+  master: 'Sardor Eshmo‘minov',
+  posts: 92,
+  followers: 1245,
+  following: 37,
   telegram: '@sarik_avto',
 };
 

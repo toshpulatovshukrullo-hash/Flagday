@@ -8,7 +8,9 @@ import wave
 import numpy as np
 
 SR = 44100
-DUR = 20.0
+DUR = 27.0
+# scene starts (frames) — keep in sync with src/servis/timeline.ts
+USTA, SERV, CARS, INSTA, CTA = 120, 210, 435, 585, 705
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
 t_all = np.arange(N) / SR
@@ -132,12 +134,12 @@ beat = 0.5
 chords = [(220.0, [220.0, 261.63, 329.63]), (174.61, [174.61, 220.0, 261.63]),
           (130.81, [261.63, 329.63, 392.0]), (196.0, [196.0, 246.94, 293.66])]
 bar_t = 2.0
-while bar_t < 19.5 - 1e-6:
+while bar_t < DUR - 0.5 - 1e-6:
     ci = int((bar_t - 2.0) / 2.0) % 4
     root, triad = chords[ci]
     for b in range(4):
         tb = bar_t + b * beat
-        if tb >= 19.5:
+        if tb >= DUR - 0.5:
             break
         both(kick(), tb, 0.85)
         if b in (1, 3):
@@ -160,16 +162,22 @@ while bar_t < 19.5 - 1e-6:
     bar_t += 2.0
 
 # ── effects on the cuts ───────────────────────────────────────
-for k in range(1, 5):                       # service card changes
-    both(whoosh(0.45), fr(120 + 45 * k) - 0.3, 0.5, pan=0.4 if k % 2 else -0.4)
-both(whoosh(0.6, 200, 4000), fr(120) - 0.35, 0.45)
-both(whoosh(0.6, 200, 5000), fr(345) - 0.35, 0.5)
-for k in range(7):                          # each car drives onto the turntable
-    both(whoosh(0.3, 400, 7000), fr(345 + 10 + 20 * k) - 0.22, 0.32, pan=-0.3)
-    both(click(), fr(345 + 10 + 20 * k), 0.35, pan=0.2)
-both(impact(), fr(495), 0.85)               # CTA
-for k in range(3):                          # contact rows
-    both(beep() * 0.6, fr(495 + 20 + 8 * k), 0.3)
+both(whoosh(0.6, 200, 4000), fr(USTA) - 0.3, 0.45)          # mechanic photo
+for k in range(3):
+    both(beep() * 0.5, fr(USTA + 22 + 6 * k), 0.25)
+both(whoosh(0.6, 200, 4000), fr(SERV) - 0.35, 0.45)
+for k in range(1, 5):                                        # service card changes
+    both(whoosh(0.45), fr(SERV + 45 * k) - 0.3, 0.5, pan=0.4 if k % 2 else -0.4)
+both(whoosh(0.6, 200, 5000), fr(CARS) - 0.35, 0.5)
+for k in range(7):                                           # each car drives onto the turntable
+    both(whoosh(0.3, 400, 7000), fr(CARS + 10 + 20 * k) - 0.22, 0.32, pan=-0.3)
+    both(click(), fr(CARS + 10 + 20 * k), 0.35, pan=0.2)
+both(whoosh(0.6, 200, 5000), fr(INSTA) - 0.3, 0.5)           # phone slides up
+both(click() * 1.5, fr(INSTA + 66), 0.6)                    # Follow tap
+both(beep(), fr(INSTA + 68), 0.4)
+both(impact(), fr(CTA), 0.85)                               # CTA
+for k in range(3):                                           # contact rows
+    both(beep() * 0.6, fr(CTA + 20 + 8 * k), 0.3)
 
 # ── master ─────────────────────────────────────────────────────
 mix = np.stack([L, R], axis=1)

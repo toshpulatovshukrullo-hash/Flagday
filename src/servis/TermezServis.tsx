@@ -3,6 +3,8 @@ import {
   AbsoluteFill, Audio, Easing, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame,
 } from 'remotion';
 import { CarShowcase } from './CarShowcase';
+import { Insta } from './Insta';
+import { Usta } from './Usta';
 import { Garage } from './Garage';
 import { Glyph } from './Icons';
 import { CARD_LEN, COLORS, INFO, SERVICES, S_FPS, S_H, S_W, T } from './timeline';
@@ -336,9 +338,9 @@ export const TermezServis: React.FC<{ withAudio?: boolean }> = ({ withAudio = tr
   const ready = useFonts();
   const frame = useCurrentFrame();
   const lights = interpolate(frame, [58, 84], [0, 1], clamp);
-  const garageDim = frame >= T.cars.from && frame < T.cars.to
-    ? interpolate(frame, [T.cars.from, T.cars.from + 10, T.cars.to - 10, T.cars.to], [1, 0.55, 0.55, 1], clamp)
-    : 1;
+  const dimFor = (r: { from: number; to: number }) => interpolate(frame, [r.from, r.from + 10, r.to - 10, r.to], [1, 0.55, 0.55, 1], clamp);
+  const garageDim = frame >= T.cars.from && frame < T.cars.to ? dimFor(T.cars)
+    : frame >= T.insta.from && frame < T.insta.to ? dimFor(T.insta) : 1;
   const inRange = (r: { from: number; to: number }, pad = 0) => frame >= r.from - pad && frame < r.to + pad;
   if (!ready) return <AbsoluteFill style={{ background: COLORS.bg }} />;
   return (
@@ -349,8 +351,10 @@ export const TermezServis: React.FC<{ withAudio?: boolean }> = ({ withAudio = tr
       {inRange(T.services) || inRange(T.cars) ? (
         <Header opacity={interpolate(frame, [T.services.from, T.services.from + 12, T.cars.to - 8, T.cars.to], [0, 1, 1, 0], clamp)} />
       ) : null}
+      {inRange(T.usta) ? <Usta /> : null}
       {inRange(T.services) ? <Services /> : null}
       {inRange(T.cars) ? <Cars /> : null}
+      {inRange(T.insta) ? <Insta /> : null}
       {inRange(T.cta) ? <Cta /> : null}
       {withAudio ? <Audio src={staticFile('servis/soundtrack.wav')} /> : null}
     </AbsoluteFill>

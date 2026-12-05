@@ -102,18 +102,21 @@ Both fonts are SIL OFL Google Fonts, bundled as static TTFs in `public/fonts/` (
 
 ## Termez Diagnostika — advertising reel (`TermezServis`)
 
-20-second 9:16 (1080×1920) Instagram Reels ad for the *Termez Diagnostika* Chevrolet service shop.
+27-second 9:16 (1080×1920) Instagram Reels ad for the *Termez Diagnostika* Chevrolet service shop.
 Graphics are generated in code; the car photos are the client-supplied image, cut out to transparent PNGs (`public/servis/cars/`):
 
 | Time | Scene |
 |---|---|
 | 0–2 s | Hook: gauge, blinking check-engine lamp, "Mashinangizda «CHEK» yondimi?" |
 | 2–4 s | Garage lights switch on, logo + "Chevrolet avtomobillari uchun professional servis" |
-| 4–11.5 s | 5 service cards with neon icons (diagnostika, avto elektrik, programma, konditsioner, benzin nasos) |
-| 11.5–16.5 s | Car showcase on a white neon turntable: 7 client-supplied car photos cut out to PNG (Matiz … Captiva) |
-| 16.5–20 s | Call to action: phone, city, Instagram, Telegram |
+| 4–7 s | The mechanic: client photo (`public/servis/usta.jpg`) in a neon frame, name plate, 3 service badges |
+| 7–14.5 s | 5 service cards with neon icons (diagnostika, avto elektrik, programma, konditsioner, benzin nasos) |
+| 14.5–19.5 s | Car showcase on a white neon turntable: 7 client-supplied car photos cut out to PNG (Matiz … Captiva) |
+| 19.5–23.5 s | Instagram profile screen of @termez_avtodiyagnostika with an animated "Follow" tap |
+| 23.5–27 s | Call to action: phone, city, Instagram, Telegram |
 
 * Source: `src/servis/` (timeline & texts in `timeline.ts`, cars in `CarShowcase.tsx`, garage in `Garage.tsx`).
+* Car cut-outs: `python3 scripts/servis_cut_cars.py <cars-image> <out-dir>` (flood fill + watershed so overlapping cars keep their roofs).
 * Soundtrack: `python3 scripts/servis_soundtrack.py public/servis/soundtrack.wav` (synthesized, royalty-free, 120 BPM on the frame grid).
 * Render: `npx remotion render src/index.ts TermezServis out/termez_diagnostika_reels_9x16.mp4 --crf=18`
 * Fonts: Montserrat (OFL) from `@fontsource/montserrat`, copied to `public/fonts/servis/`.
