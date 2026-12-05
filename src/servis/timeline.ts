@@ -10,12 +10,12 @@ export const T = {
   hook: { from: 0, to: 60 },          // 0–2 s  check-engine hook
   logo: { from: 60, to: 120 },        // 2–4 s  lights on + logo
   services: { from: 120, to: 345 },   // 4–11.5 s  5 cards × 45 frames
-  cars: { from: 345, to: 495 },       // 11.5–16.5 s  3D carousel, 9 models × 15 frames + intro
+  cars: { from: 345, to: 495 },       // 11.5–16.5 s  car showcase, 7 models × 20 frames + intro
   cta: { from: 495, to: 600 },        // 16.5–20 s  call to action
 };
 export const CARD_LEN = 45;
-export const CAR_STEP = BEAT;
-export const CAR_INTRO = 15;
+export const CAR_STEP = 20;
+export const CAR_INTRO = 10;
 
 export const COLORS = {
   bg: '#04070e',

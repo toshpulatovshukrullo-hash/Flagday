@@ -1,9 +1,8 @@
-import { ThreeCanvas } from '@remotion/three';
 import React, { useEffect, useState } from 'react';
 import {
   AbsoluteFill, Audio, Easing, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame,
 } from 'remotion';
-import { CARS, CarCarousel, carProgress } from './Cars3D';
+import { CarShowcase } from './CarShowcase';
 import { Garage } from './Garage';
 import { Glyph } from './Icons';
 import { CARD_LEN, COLORS, INFO, SERVICES, S_FPS, S_H, S_W, T } from './timeline';
@@ -266,52 +265,7 @@ const Services: React.FC = () => {
 
 /* ───────────────────────── scene 4: 3D cars ───────────────────────── */
 
-const Cars: React.FC = () => {
-  const frame = useCurrentFrame();
-  const local = frame - T.cars.from;
-  const { index, pos } = carProgress(local);
-  const settle = 1 - Math.min(1, Math.abs(pos - index) * 2.2);
-  const intro = interpolate(local, [0, 12], [0, 1], { ...clamp, easing: ease });
-  const out = interpolate(local, [T.cars.to - T.cars.from - 8, T.cars.to - T.cars.from], [1, 0], clamp);
-  const name = CARS[index].name;
-  const isMcm = name === 'Cobalt MCM';
-  return (
-    <AbsoluteFill style={{ opacity: out }}>
-      <AbsoluteFill style={{ opacity: intro }}>
-        <ThreeCanvas width={S_W} height={S_H} dpr={1}
-          gl={{ antialias: true, preserveDrawingBuffer: true, alpha: true, toneMapping: 4 /* ACES */ }}
-          camera={{ fov: 40, position: [0, 2, 7.4], near: 0.1, far: 100 }}>
-          <CarCarousel />
-        </ThreeCanvas>
-      </AbsoluteFill>
-      <div style={{ position: 'absolute', top: 420, width: '100%', textAlign: 'center', fontFamily: FONT, opacity: intro }}>
-        <div style={{ fontWeight: 800, fontStyle: 'italic', fontSize: 46, color: COLORS.text2, letterSpacing: 4 }}>
-          BARCHA <span style={{ color: COLORS.blueHi }}>CHEVROLET</span> MODELLARI
-        </div>
-      </div>
-      <div style={{ position: 'absolute', top: 1330, width: '100%', textAlign: 'center', fontFamily: FONT }}>
-        <div style={{
-          display: 'inline-block', fontWeight: 900, fontStyle: 'italic', fontSize: isMcm ? 130 : 120, color: '#fff',
-          opacity: 0.25 + 0.75 * settle, transform: `translateY(${(1 - settle) * 20}px) scale(${0.92 + 0.08 * settle})`,
-          textShadow: `0 0 30px ${isMcm ? COLORS.red : COLORS.blue}, 0 6px 0 #0b2a66`,
-        }}>
-          {name}
-        </div>
-      </div>
-      {/* model strip */}
-      <div style={{ position: 'absolute', top: 1540, width: '100%', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px 26px', padding: '0 70px', fontFamily: FONT, fontWeight: 700, fontSize: 34, opacity: intro }}>
-        {CARS.map((c, k) => (
-          <span key={c.name} style={{ color: k === index ? '#fff' : '#5d6f92', textShadow: k === index ? `0 0 12px ${COLORS.blue}` : undefined }}>
-            {c.name}
-          </span>
-        ))}
-      </div>
-      <div style={{ position: 'absolute', top: 1700, width: '100%', textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontStyle: 'italic', fontSize: 46, color: '#fff', opacity: intro }}>
-        xizmat ko‘rsatamiz!
-      </div>
-    </AbsoluteFill>
-  );
-};
+const Cars: React.FC = () => <CarShowcase />;
 
 /* ───────────────────────── scene 5: CTA ───────────────────────── */
 

@@ -164,8 +164,9 @@ for k in range(1, 5):                       # service card changes
     both(whoosh(0.45), fr(120 + 45 * k) - 0.3, 0.5, pan=0.4 if k % 2 else -0.4)
 both(whoosh(0.6, 200, 4000), fr(120) - 0.35, 0.45)
 both(whoosh(0.6, 200, 5000), fr(345) - 0.35, 0.5)
-for k in range(8):                          # car carousel steps
-    both(click(), fr(345 + 15 + 15 * k + 11), 0.35, pan=0.2)
+for k in range(7):                          # each car drives onto the turntable
+    both(whoosh(0.3, 400, 7000), fr(345 + 10 + 20 * k) - 0.22, 0.32, pan=-0.3)
+    both(click(), fr(345 + 10 + 20 * k), 0.35, pan=0.2)
 both(impact(), fr(495), 0.85)               # CTA
 for k in range(3):                          # contact rows
     both(beep() * 0.6, fr(495 + 20 + 8 * k), 0.3)
