@@ -102,8 +102,8 @@ export const CarShowcase: React.FC = () => {
           <React.Fragment key={c.id}>
             {/* contact shadow */}
             <div style={{
-              position: 'absolute', left: S_W / 2 - c.w * 0.48 + m.x, top: FLOOR_Y - 26, width: c.w * 0.96, height: 52,
-              borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(20,28,40,0.55), rgba(20,28,40,0))',
+              position: 'absolute', left: S_W / 2 - c.w * 0.48 + m.x, top: FLOOR_Y - 30, width: c.w * 0.96, height: 64,
+              borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(10,16,28,0.8), rgba(10,16,28,0.35) 55%, rgba(10,16,28,0))',
             }} />
             {/* reflection */}
             <Img src={staticFile(`servis/cars/${c.id}.png`)} style={{
