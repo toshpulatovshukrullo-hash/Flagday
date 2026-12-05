@@ -12,9 +12,9 @@ segs=(
   "0.00 2.98 1.00 0.20"     # Mashinangizda «chek» yondimi? Xavotir olmang!
   "3.05 6.58 1.00 3.55"     # Termez Diagnostika — mashinangiz ishonchli qo‘llarda.
   "6.62 13.73 1.00 7.42"    # Kompyuter diagnostika, avto elektrik, … hammasi bir joyda!
-  "13.78 18.77 1.00 14.88"  # Matizdan Captivagacha — barcha Chevrolet modellariga xizmat ko‘rsatamiz.
-  "18.77 23.99 1.00 20.27"  # Instagram sahifamizga obuna bo‘ling: Termez avtodiyagnostika!
-  "24.00 29.31 1.00 25.80"  # Qo‘ng‘iroq qiling: 93 433 60 05. Termez Diagnostika!
+  "13.78 16.82 1.00 14.88"  # Matizdan Captivagacha — barcha Chevrolet modellariga xizmat ko‘rsatamiz.
+  "16.84 23.99 1.00 18.46"  # Instagram sahifamizga obuna bo‘lib, texnika olamidagi … (one piece, no cut)
+  "24.00 29.31 1.00 25.92"  # Qo‘ng‘iroq qiling: 93 433 60 05. Termez Diagnostika!
 )
 inputs=(); filters=""; i=0
 for s in "${segs[@]}"; do

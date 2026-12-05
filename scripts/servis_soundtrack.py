@@ -10,9 +10,9 @@ import numpy as np
 SR = 44100
 DUR = 32.0
 # scene starts (frames) — keep in sync with src/servis/timeline.ts
-LOGO, USTA, SERV, CARS, INSTA, CTA = 99, 146, 222, 445, 605, 772
+LOGO, USTA, SERV, CARS, INSTA, CTA = 99, 146, 222, 445, 553, 776
 CARD_STARTS = [0, 39, 69, 101, 129]
-CAR_STEP = 21
+CAR_STEP = 14
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
 t_all = np.arange(N) / SR

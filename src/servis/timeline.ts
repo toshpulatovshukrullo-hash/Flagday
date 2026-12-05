@@ -11,15 +11,15 @@ export const T = {
   logo: { from: 99, to: 146 },        // 3.3–4.9 s  Termez Diagnostika —
   usta: { from: 146, to: 222 },       // 4.9–7.4 s  mashinangiz ishonchli qo‘llarda.
   services: { from: 222, to: 445 },   // 7.4–14.8 s each card on its own word
-  cars: { from: 445, to: 605 },       // 14.8–20.2 s Matizdan Captivagacha …
-  insta: { from: 605, to: 772 },      // 20.2–25.7 s Instagram sahifamizga obuna bo‘ling …
-  cta: { from: 772, to: 960 },        // 25.7–32 s  Qo‘ng‘iroq qiling …
+  cars: { from: 445, to: 553 },       // 14.8–18.4 s Matizdan Captivagacha …
+  insta: { from: 553, to: 776 },      // 18.4–25.9 s Instagram sahifamizga obuna bo‘lib, texnika olamidagi …
+  cta: { from: 776, to: 960 },        // 25.7–32 s  Qo‘ng‘iroq qiling …
 };
 // service card start frames (relative to T.services.from), on the spoken words:
 // diagnostika, avto elektrik, programma, konditsioner, benzin nasos (+ "hammasi bir joyda")
 export const CARD_STARTS = [0, 39, 69, 101, 129];
 export const cardLen = (i: number) => (CARD_STARTS[i + 1] ?? T.services.to - T.services.from) - CARD_STARTS[i];
-export const CAR_STEP = 21;
+export const CAR_STEP = 14;
 export const CAR_INTRO = 10;
 
 export const COLORS = {

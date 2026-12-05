@@ -20,8 +20,8 @@ export const Insta: React.FC = () => {
   const ringSpin = f * 4;
 
   // tap on Follow
-  const TAP = 66;
-  const handP = interpolate(f, [46, TAP], [0, 1], { ...clamp, easing: ease });
+  const TAP = 54;
+  const handP = interpolate(f, [34, TAP], [0, 1], { ...clamp, easing: ease });
   const press = interpolate(f, [TAP - 2, TAP, TAP + 4], [1, 0.92, 1], clamp);
   const followed = f >= TAP;
   const ripple = interpolate(f, [TAP, TAP + 14], [0, 1], clamp);
