@@ -1,9 +1,9 @@
-// Termez Diagnostika reels — 28 s @ 30 fps, 1080×1920.
+// Termez Diagnostika reels — 29 s @ 30 fps, 1080×1920.
 // Timing is locked to a 120 BPM grid (1 beat = 15 frames) so the synthesized soundtrack hits every cut.
 export const S_FPS = 30;
 export const S_W = 1080;
 export const S_H = 1920;
-export const S_DURATION = 840;
+export const S_DURATION = 870;
 export const BEAT = 15;
 
 export const T = {
@@ -13,7 +13,7 @@ export const T = {
   services: { from: 210, to: 435 },   // 7–14.5 s  5 cards × 45 frames
   cars: { from: 435, to: 585 },       // 14.5–19.5 s car showcase, 7 models × 20 frames + intro
   insta: { from: 585, to: 705 },      // 19.5–23.5 s Instagram profile
-  cta: { from: 705, to: 840 },        // 23.5–28 s  call to action
+  cta: { from: 705, to: 870 },        // 23.5–29 s  call to action
 };
 export const CARD_LEN = 45;
 export const CAR_STEP = 20;

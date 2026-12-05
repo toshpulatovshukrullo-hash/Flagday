@@ -113,7 +113,7 @@ Graphics are generated in code; the car photos are the client-supplied image, cu
 | 7–14.5 s | 5 service cards with neon icons (diagnostika, avto elektrik, programma, konditsioner, benzin nasos) |
 | 14.5–19.5 s | Car showcase on a white neon turntable: 7 client-supplied car photos cut out to PNG (Matiz … Captiva) |
 | 19.5–23.5 s | Instagram profile screen of @termez_avtodiyagnostika (original reel covers in `public/servis/ig/`) with an animated "Follow" tap |
-| 23.5–28 s | Call to action: phone, city, Instagram, Telegram |
+| 23.5–29 s | Call to action: phone, city, Instagram, Telegram |
 
 * Source: `src/servis/` (timeline & texts in `timeline.ts`, cars in `CarShowcase.tsx`, garage in `Garage.tsx`).
 * Car cut-outs: `python3 scripts/servis_cut_cars.py <cars-image> <out-dir>` (flood fill + watershed so overlapping cars keep their roofs).

@@ -1,4 +1,4 @@
-"""Synthesize the 20 s royalty-free soundtrack for the TermezServis reel (120 BPM, A minor).
+"""Synthesize the 29 s royalty-free soundtrack for the TermezServis reel (120 BPM, A minor).
 Every hit is placed on the same frame grid as the animation (30 fps, 1 beat = 15 frames).
 Usage: python3 scripts/servis_soundtrack.py public/servis/soundtrack.wav
 """
@@ -8,7 +8,7 @@ import wave
 import numpy as np
 
 SR = 44100
-DUR = 28.0
+DUR = 29.0
 # scene starts (frames) — keep in sync with src/servis/timeline.ts
 USTA, SERV, CARS, INSTA, CTA = 120, 210, 435, 585, 705
 N = int(SR * DUR)
