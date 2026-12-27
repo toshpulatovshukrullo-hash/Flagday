@@ -39,6 +39,7 @@ h1,h2,p{margin:0}
 .say::before{content:"";position:absolute;left:-11px;bottom:20px;border:8px solid transparent;border-right-color:#fff}
 .say.bad{background:#ffe3dc}.say.bad::before{border-right-color:#ffe3dc}
 .say.good{background:#fff3b8}.say.good::before{border-right-color:#fff3b8}
+.loud{font-size:23px;line-height:1.15;font-weight:800;text-transform:uppercase}
 .foot{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:8px}
 .seg{display:flex;background:#0b3a44;border-radius:18px;padding:4px;color:#fff}
 .seg button{flex:1;min-height:44px;border-radius:14px;font-weight:700;font-size:16px}
@@ -149,8 +150,12 @@ const tone=(notes,type='triangle')=>{if(!save.sound)return;try{
   ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume?.();
   notes.forEach(([f,at,len])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.05)})}catch{}};
 const snd={tap:()=>tone([[520,0,.08]]),ok:()=>tone([[523,0,.15],[659,.1,.15],[784,.2,.28]]),bad:()=>tone([[230,0,.2],[175,.18,.32]]),win:()=>tone([[523,0,.18],[659,.15,.18],[784,.3,.18],[1047,.45,.5],[784,.7,.15],[1047,.85,.6]])};
+/* Yozib olingan ovozlar: kalit (ok, row, bad, win) -> data:audio/... Bo‘sh bo‘lsa, telefon ovozi o‘qiydi */
+const VOICE={};
+const clip=new Audio();
 /* O‘zbekcha ovoz bo‘lmasa, turkcha ovozga moslab yoziladi */
-const speak=t=>{if(!save.sound||!window.speechSynthesis)return;try{
+const speak=k=>{if(!save.sound)return;if(VOICE[k]){clip.src=VOICE[k];clip.play().catch(()=>{});return}
+  let t=SAY[k];if(!window.speechSynthesis)return;try{
   const vs=speechSynthesis.getVoices(),uz=vs.find(v=>/^uz/i.test(v.lang)),tr=vs.find(v=>/^tr/i.test(v.lang));
   if(!uz&&!tr)return;
   if(!uz)t=t.toLowerCase().replace(/sh/g,'ş').replace(/ch/g,'ç').replace(/o‘/g,'ö').replace(/g‘/g,'ğ').replace(/j/g,'c').replace(/q/g,'k').replace(/x/g,'h').replace(/’/g,'');
@@ -249,9 +254,7 @@ const GAMES=[
   $('#go').onclick=()=>{if(lock||!v)return;const ok=+v===q.r;if(ok)$('.rocket').style.bottom=at(g.i+1);else{$('.rocket').classList.add('shake');later(()=>{$('.rocket').classList.remove('shake');v='';put()},700)}answer(ok,hint(q))}}}];
 
 /* ---------- o‘yin jarayoni ---------- */
-const PRAISE=['Barakalla, #!','Zo‘r, #!','Qoyil, #!','Ofarin, #!','Juda to‘g‘ri, #!','Sen aqllisan, #!'];
-const SCOLD=['#, shoshilma! Diqqat bilan o‘yla.','Yo‘q, #, bu xato. Yana bir marta sana.','#, taxmin qilma, hisobla!','E, #! E’tiborliroq bo‘l.','#, bunday bo‘lmaydi. Avval yaxshilab sana.'];
-const named=t=>t.replace('#',NAME);
+const SAY={ok:`Barakalla, ${NAME}!`,row:`Barakalla, ${NAME}! Zo‘r ketyapsan!`,bad:'Afsus, topolmading. Ko‘proq o‘qishing kerak!',win:`Barakalla, ${NAME}! Tabriklaymiz!`};
 let g=null,lock=false,run=0;
 const later=(f,ms)=>{const r=run;setTimeout(()=>{if(r===run)f()},ms)};
 const say=(html,mood='')=>{const s=$('#say'),c=$('#cub');s.innerHTML=html;s.className='say '+mood;c.innerHTML=cub(mood||'idle');c.classList.remove('hop','wag');void c.offsetWidth;if(mood)c.classList.add(mood==='good'?'hop':'wag')};
@@ -259,7 +262,7 @@ const party=n=>{for(let i=0;i<n;i++){const b=document.createElement('i');b.class
 const X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4L6 12l8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const spk=()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path d="${save.sound?'M16 8q4 4 0 8M19 5q6 7 0 14':'M16 9l6 6M22 9l-6 6'}" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg>`;
 const sndBtn=()=>`<button class="key sq" id="snd" aria-label="Ovoz" aria-pressed="${save.sound}">${spk()}</button>`;
-const bindSnd=()=>$('#snd').onclick=e=>{save.sound=!save.sound;keep();e.currentTarget.innerHTML=spk();e.currentTarget.setAttribute('aria-pressed',save.sound);if(save.sound)snd.tap();else try{speechSynthesis.cancel()}catch{}};
+const bindSnd=()=>$('#snd').onclick=e=>{save.sound=!save.sound;keep();e.currentTarget.innerHTML=spk();e.currentTarget.setAttribute('aria-pressed',save.sound);if(save.sound)snd.tap();else{clip.pause();try{speechSynthesis.cancel()}catch{}}};
 
 function show(sum,html){$('#ask').textContent=g.def.ask;const s=$('#sum');s.innerHTML=sum;s.hidden=!sum;s.style.display=sum?'':'none';$('#play').innerHTML=html}
 function pips(){$('#pips').innerHTML=Array.from({length:g.def.len},(_,i)=>`<i class="${i<g.i?'on':''}"></i>`).join('');$('#pips').setAttribute('aria-label',`${g.def.len} tadan ${g.i} tasi bajarildi`)}
@@ -270,15 +273,15 @@ function start(id,from={}){run++;lock=false;seen=new Set();over.hidden=true;
   $('#back').onclick=home;bindSnd();pips();g.def.draw();say(`Qani, ${NAME}, boshladik!`);scrollTo(0,0)}
 function answer(ok,help=''){lock=true;
   if(ok){if(!g.miss)g.first++;g.row=g.miss?0:g.row+1;g.miss=false;g.i++;pips();snd.ok();party(14);
-    const t=g.row>0&&g.row%3===0?`${NAME}, ketma-ket ${g.row} ta to‘g‘ri! Zo‘rsan!`:named(pick(PRAISE));say(t,'good');speak(t);
+    const k=g.row>0&&g.row%3===0?'row':'ok';say(`<b class="loud">${SAY[k]}</b>`,'good');speak(k);
     const same=g.def.id==='juft'&&g.i%6&&g.i<g.def.len;
     later(()=>{if(g.i>=g.def.len)return win();lock=false;if(!same){g.def.draw();say('Keyingisi ham qo‘lingdan keladi!')}},same?450:1700);
   }else{g.err++;g.miss=true;snd.bad();try{navigator.vibrate?.(120)}catch{}
-    const t=named(pick(SCOLD));say(t+(help?`<br>${help}`:''),'bad');speak(t);$('#say').scrollIntoView({block:'nearest'});later(()=>lock=false,1100)}}
+    say(SAY.bad+(help?`<br>${help}`:''),'bad');speak('bad');$('#say').scrollIntoView({block:'nearest'});later(()=>lock=false,1100)}}
 function win(){const id=g.def.id,n=g.err<=1?3:g.err<=4?2:1,was=total();save.stars[id]=Math.max(save.stars[id]||0,n);
   const gift=GIFTS.filter(x=>x.at>was&&x.at<=total()).pop();if(gift)save.wear=gift.id;keep();
   over.innerHTML=`<div class="win"><div class="cub hop">${cub('good')}</div><h2 id="ot">Tabriklaymiz, ${NAME}!</h2>${stars(n)}<p>${g.def.len} tadan ${g.first} tasini birinchi urinishda topding. ${n===3?'Sen haqiqiy matematiksan!':'Yana o‘ynasang, 3 ta yulduz olasan!'}</p>${gift?`<p class="gift">Yangi sovg‘a: ${gift.n}! Do‘sting uni kiyib oldi.</p>`:''}<button class="key main" id="again">Yana o‘ynash</button><button class="key" id="other">Boshqa o‘yin</button></div>`;
-  over.hidden=false;snd.win();party(90);speak(`Tabriklaymiz, ${NAME}! ${n===3?'Sen haqiqiy matematiksan!':'Barakalla!'}`);
+  over.hidden=false;snd.win();party(90);speak('win');
   $('#again').onclick=()=>start(id);$('#other').onclick=home;$('#again').focus({preventScroll:true});g=null}
 function wardrobe(){const n=total();
   over.innerHTML=`<div class="win"><h2 id="ot">Sovg‘alar</h2><div class="cub">${cub('good')}</div><p>Yulduz yig‘ib, qoplonchani kiyintir. Senda ${n} ta yulduz bor.</p><div class="wear">${GIFTS.map(x=>`<button data-w="${x.id}" ${n<x.at?'disabled':''} aria-pressed="${save.wear===x.id}"><svg viewBox="${x.box}" aria-hidden="true">${x.d}</svg>${n<x.at?x.at+' ta yulduz':x.n}</button>`).join('')}</div><button class="key main" id="shut">Tayyor</button></div>`;
